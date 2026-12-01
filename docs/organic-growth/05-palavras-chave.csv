@@ -1,0 +1,21 @@
+cluster,palavra_chave_principal,variacoes,intencao,pagina_sebra,aderencia_produto,potencial_comercial,prioridade,volume_mensal,fonte_volume,data_coleta,observacoes
+licitacao-sistema,sistema para licitação,software de licitação; sistema de gestão de licitações; programa para licitação,comercial,/licitacoes/,alta,alto,P1,a coletar,Keyword Planner,,diferencial mais forte da Sebra
+licitacao-pncp,como encontrar editais no pncp,editais pncp; buscar licitações abertas,informacional,/guias/pncp-como-encontrar-editais/,alta,médio,P1,a coletar,Keyword Planner,,guia já publicado
+licitacao-vender-governo,como vender para o governo,vender para prefeitura; ser fornecedor do governo,informacional,/guias/como-vender-para-o-governo/,alta,médio,P1,a coletar,Keyword Planner,,guia já publicado
+licitacao-certidoes,certidões negativas para licitação,certidões habilitação licitação,informacional,/guias/certidoes-negativas-para-licitacao/,alta,médio,P2,a coletar,Keyword Planner,,guia já publicado
+licitacao-empenho,o que é empenho,nota de empenho; empenho estimativo,informacional,/guias/o-que-e-empenho/,alta,médio,P2,a coletar,Keyword Planner,,guia já publicado
+importadora-erp,sistema para importadora,erp para importadora; software para importadora,comercial,/segmentos/importadoras/,alta,alto,P1,a coletar,Keyword Planner,,custo em dólar e NF-e com DI conferidos na plataforma
+importadora-preco,como calcular preço de produto importado,custo de importação; preço de venda importado; calcular markup importado,informacional,/ferramentas/calculadora-de-markup/,alta,alto,P1,a coletar,Keyword Planner,,falta um guia próprio
+markup,calculadora de markup,como calcular markup; markup divisor; fórmula de markup,informacional/ferramenta,/ferramentas/calculadora-de-markup/,média,médio,P1,a coletar,Keyword Planner,,ferramenta publicada
+preco-venda,como calcular preço de venda,formação de preço de venda; calcular preço com impostos,informacional/ferramenta,/ferramentas/calculadora-de-markup/,média,médio,P1,a coletar,Keyword Planner,,
+ponto-equilibrio,calculadora de ponto de equilíbrio,como calcular ponto de equilíbrio; margem de contribuição,informacional/ferramenta,/ferramentas/ponto-de-equilibrio/,média,médio,P2,a coletar,Keyword Planner,,ferramenta publicada
+prestador-servico,sistema para prestador de serviço,erp para empresa de serviço; sistema com nfs-e,comercial,/segmentos/servicos/,alta,alto,P1,a coletar,Keyword Planner,,
+nfse,sistema para emitir nfs-e,emissor de nota fiscal de serviço; nfs-e com retenção,comercial,/solucoes/fiscal/,alta,alto,P1,a coletar,Keyword Planner,,
+erp-financeiro,sistema financeiro empresarial,software de gestão financeira; controle financeiro empresa,comercial,/solucoes/financeiro/,alta,alto,P1,a coletar,Keyword Planner,,
+conciliacao,conciliação bancária automática,como fazer conciliação bancária,informacional,/guias/conciliacao-bancaria/,alta,médio,P2,a coletar,Keyword Planner,,guia já publicado
+dre,como fazer dre,dre gerencial; demonstração do resultado,informacional,/guias/dre-o-que-e-como-fazer/,alta,médio,P2,a coletar,Keyword Planner,,guia já publicado
+fluxo-caixa,fluxo de caixa,como fazer fluxo de caixa; planilha de fluxo de caixa,informacional,/guias/fluxo-de-caixa/,alta,médio,P2,a coletar,Keyword Planner,,candidato a simulador gratuito
+estoque,sistema de controle de estoque,controle de estoque empresa,comercial,/solucoes/estoque/,alta,alto,P2,a coletar,Keyword Planner,,
+distribuidora,erp para distribuidora,sistema para distribuidora,comercial,(não existe),a validar,alto,P1,a coletar,Keyword Planner,,criar só se o produto atender bem
+automacao,automação de processos empresariais,rpa para empresas; automatizar processos,comercial,/automacoes/,alta,alto,P2,a coletar,Keyword Planner,,
+erp-vs-planilha,erp ou planilha,quando trocar planilha por sistema,comparativa,(não existe),alta,médio,P2,a coletar,Keyword Planner,,comparativo sem citar concorrentes

@@ -138,6 +138,7 @@ const f = (n: string) => `${uid}-${n}`;
     const cnpj = $<HTMLInputElement>('[name="cnpj"]');
     const feedback = $<HTMLParagraphElement>(".lf__feedback");
     phone.addEventListener("input", () => (phone.value = maskPhone(phone.value)));
+    form.addEventListener("focusin", () => window.gtag?.("event", "form_start", { origem: form.dataset.origem || location.pathname }), { once: true });
     cnpj.addEventListener("input", () => (cnpj.value = maskCnpj(cnpj.value)));
 
     const say = (msg: string, ok: boolean, link?: { url: string; text: string }) => {
@@ -185,7 +186,11 @@ const f = (n: string) => `${uid}-${n}`;
       linhas.push(`*Plano de interesse:* ${v("plano") || "Quero ajuda para escolher"}`);
       if (precisa.length) linhas.push(`*Quero resolver:* ${precisa.join(", ")}`);
       if (v("mensagem")) linhas.push(`*Mensagem:* ${v("mensagem")}`);
-      linhas.push("", `_Enviado de ${form.dataset.origem || location.pathname}_`);
+      // Como a pessoa chegou ao site (guardado pelo Base.astro nesta sessão).
+      let origem: { canal?: string; entrada?: string } = {};
+      try { origem = JSON.parse(sessionStorage.getItem("sebra_origem") || "{}"); } catch { /* sem origem */ }
+      if (origem.canal && origem.canal !== "Direto") linhas.push(`*Como encontrou a Sebra:* ${origem.canal}`);
+      linhas.push("", `_Enviado de ${form.dataset.origem || location.pathname}${origem.entrada && origem.entrada !== location.pathname ? ` · entrou por ${origem.entrada}` : ""}_`);
       const texto = linhas.join("\n");
       const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(texto)}`;
 
@@ -193,6 +198,8 @@ const f = (n: string) => `${uid}-${n}`;
         method: "whatsapp_form",
         plano: v("plano") || "indefinido",
         origem: form.dataset.origem || location.pathname,
+        lead_source: origem.canal || "Direto",
+        landing_page: origem.entrada || location.pathname,
       });
 
       // Conversões de anúncio (só disparam se a ferramenta estiver ligada e a pessoa aceitou os cookies).

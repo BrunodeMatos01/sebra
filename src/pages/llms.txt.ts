@@ -29,6 +29,10 @@ ${solucoes.map((s) => `- [${s.nav}](${u(`/solucoes/${s.slug}/`)}): ${s.seoDesc}`
 ## Segmentos
 ${segmentos.map((s) => `- [${s.nav}](${u(`/segmentos/${s.slug}/`)}): ${s.seoDesc}`).join("\n")}
 
+## Ferramentas gratuitas
+- [Calculadora de markup e preço de venda](${u("/ferramentas/calculadora-de-markup/")}): preço com impostos, despesas, comissão e margem, inclusive produto importado em dólar
+- [Calculadora de ponto de equilíbrio](${u("/ferramentas/ponto-de-equilibrio/")}): faturamento para cobrir os custos fixos, com margem de contribuição e de segurança
+
 ## Guias
 ${guias.map((g) => `- [${g.data.title}](${u(`/guias/${g.id}/`)}): ${g.data.description}`).join("\n")}
 `;

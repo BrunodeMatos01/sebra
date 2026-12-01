@@ -111,6 +111,8 @@ No exemplo acima, as despesas fixas somam R$ 41.000 e a margem de contribuição
 
 Esse número ajuda em decisões práticas: se você pensa em contratar uma pessoa por R$ 5.000 mensais com encargos, precisa de cerca de R$ 14.300 a mais de receita líquida por mês, com a mesma margem, só para empatar.
 
+Se quiser fazer a conta com os números da sua empresa, a [calculadora de ponto de equilíbrio](/ferramentas/ponto-de-equilibrio/) mostra o faturamento para empatar e a sua margem de segurança.
+
 ## Como fazer a DRE passo a passo
 
 1. **Organize o plano de contas.** Cada lançamento precisa cair numa conta que corresponda a uma linha da DRE. Sem isso, você gasta o fim do mês reclassificando despesas.

@@ -41,7 +41,7 @@ const controlador = `${site.legalName}${site.cnpj ? `, CNPJ ${site.cnpj}` : ""},
             <tr><td>Segurança do servidor</td><td>Endereço IP, data e hora do acesso</td><td>Proteger o site contra ataques e cumprir o Marco Civil da Internet</td><td>Cumprimento de obrigação legal (inc. II) e legítimo interesse (inc. IX)</td></tr>
           </tbody>
         </table>
-        <p><strong>O formulário não grava nada no site.</strong> A mensagem é montada no seu próprio navegador e enviada pelo WhatsApp, que você aciona. Não usamos seus dados para decisões automatizadas e não vendemos nenhum dado.</p>
+        <p><strong>O formulário não grava nada no site.</strong> A mensagem é montada no seu próprio navegador e enviada pelo WhatsApp, que você aciona, e uma cópia do contato chega ao nosso e-mail comercial para que nenhum pedido se perca. Junto vai só como você chegou ao site (por exemplo, pelo Google) e a página por onde entrou. Não usamos seus dados para decisões automatizadas e não vendemos nenhum dado.</p>
 
         <h2 id="cookies">3. Cookies</h2>
         <p>Usamos o <strong>Google Analytics 4</strong> para medir audiência{site.clarityId && ", o Microsoft Clarity para entender como as páginas são usadas"}{(site.metaPixelId || site.googleAdsId) && " e ferramentas de medição de anúncios listadas abaixo"}. Os cookies só são gravados se você clicar em <strong>Aceitar</strong> no aviso. Se recusar, o Google recebe apenas sinais anônimos, sem cookies e sem identificar você (Modo de Consentimento do Google).</p>
@@ -60,6 +60,7 @@ const controlador = `${site.legalName}${site.cnpj ? `, CNPJ ${site.cnpj}` : ""},
         <h2 id="compartilhamento">4. Com quem compartilhamos</h2>
         <ul>
           <li><strong>WhatsApp (Meta)</strong>: quando você escolhe falar conosco por lá.</li>
+          <li><strong>EmailJS</strong>: serviço que entrega ao nosso e-mail a cópia do formulário que você enviou.</li>
           <li><strong>Google</strong>: medição de audiência{site.googleAdsId && " e de anúncios"}, nas condições do item 3.</li>
           {site.clarityId && <li><strong>Microsoft (Clarity)</strong>: análise de uso das páginas, nas condições do item 3.</li>}
           {site.metaPixelId && <li><strong>Meta</strong>: medição de anúncios no Instagram e no Facebook, nas condições do item 3.</li>}

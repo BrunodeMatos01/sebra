@@ -1,0 +1,69 @@
+---
+import HeroFx from "../../components/HeroFx.astro";
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { waLink } from "../../data/site";
+import "../../styles/internal.css";
+import "../../styles/calc.css";
+import CalcPontoEquilibrio from "../../components/CalcPontoEquilibrio.astro";
+
+const faq = [
+  { q: "O que é ponto de equilíbrio?", a: "É o faturamento, ou a quantidade vendida, em que a empresa cobre todos os custos e despesas do mês sem ter lucro nem prejuízo. Tudo o que for vendido acima dele começa a virar lucro." },
+  { q: "Qual a diferença entre custo fixo e custo variável?", a: "Custo fixo é o que a empresa paga mesmo sem vender, como aluguel, salários, contador e sistemas. Custo variável acompanha cada venda, como o custo da mercadoria, os impostos sobre a nota e a comissão." },
+  { q: "O que é margem de contribuição?", a: "É quanto sobra de cada venda depois de pagar os custos variáveis, e é essa sobra que paga os custos fixos. Quanto maior a margem de contribuição, menor o faturamento necessário para empatar." },
+  { q: "E a margem de segurança?", a: "Mostra quanto o faturamento atual pode cair antes de a empresa entrar no prejuízo. Uma margem de segurança de 20% significa que as vendas podem cair até 20% sem gerar prejuízo no mês." },
+];
+const waText = "Olá! Usei a calculadora de ponto de equilíbrio do site e quero ver o resultado do mês dentro da Sebra.";
+---
+<Base
+  title="Calculadora de ponto de equilíbrio (grátis) | Sebra"
+  description="Descubra quanto sua empresa precisa vender por mês para cobrir os custos fixos, com margem de contribuição e margem de segurança. Calculadora grátis e sem cadastro."
+  crumbs={[{ name: "Ferramentas", href: "/ferramentas/" }, { name: "Ponto de equilíbrio", href: "/ferramentas/ponto-de-equilibrio/" }]}
+  faq={faq}
+  waText={waText}
+  extraLd={[{ "@type": "WebApplication", name: "Calculadora de ponto de equilíbrio", url: "https://sebraoficial.com/ferramentas/ponto-de-equilibrio/", applicationCategory: "BusinessApplication", operatingSystem: "Web", isAccessibleForFree: true, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" } }]}
+>
+  <section class="ip-hero showcase fx-host">
+    <HeroFx />
+    <div class="container">
+      <div class="s-head s-head--center" style="margin-inline:auto">
+        <p class="ip-crumbs ip-crumbs--dark" style="text-align:center"><a href="/">Início</a> · <a href="/ferramentas/">Ferramentas</a> · Ponto de equilíbrio</p>
+        <h1>Calculadora de ponto de equilíbrio</h1>
+        <p class="ip-hero__lead" style="margin-inline:auto">Veja quanto sua empresa precisa vender por mês para pagar todas as contas e a partir de onde começa o lucro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CalcPontoEquilibrio />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container calc-doc">
+      <h2>Como o ponto de equilíbrio é calculado</h2>
+      <p>Primeiro se descobre a margem de contribuição, que é o que sobra de cada venda depois dos custos variáveis, e depois se divide o custo fixo por ela.</p>
+      <p class="formula">Margem de contribuição = Preço − Custo variável − (Preço × impostos e comissões%)</p>
+      <p class="formula">Ponto de equilíbrio (unidades) = Custos fixos ÷ Margem de contribuição</p>
+      <p class="formula">Ponto de equilíbrio (R$) = Custos fixos ÷ (Margem de contribuição ÷ Preço)</p>
+
+      <h2>Exemplo</h2>
+      <p>Uma empresa com R$ 30.000,00 de custos fixos vende cada item por R$ 120,00, com custo de R$ 60,00 e 13% de impostos e comissões. Cada venda deixa R$ 44,40 de margem de contribuição, que corresponde a 37% do preço.</p>
+      <table>
+        <thead><tr><th>Indicador</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Unidades para empatar</td><td>676 por mês</td></tr>
+          <tr><td>Faturamento para empatar</td><td>R$ 81.081,08</td></tr>
+          <tr><td>Margem de segurança com R$ 100.000,00 de faturamento</td><td>18,9%</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">O cálculo usa um preço e um custo médios, então empresas com mix de produtos muito diferente devem usar as médias ponderadas do período ou o resultado real do DRE.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+
+      <p style="margin-top:32px"><a class="btn btn--wa" href={waLink(waText)} target="_blank" rel="noopener">Ver o resultado do mês na Sebra</a></p>
+    </div>
+  </section>
+</Base>

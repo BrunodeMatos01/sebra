@@ -1,0 +1,77 @@
+---
+// Calculadora de ponto de equilíbrio: formulário e cálculo, usado na página da ferramenta e na lista de ferramentas.
+import "../styles/calc.css";
+---
+<form class="calc" data-calc="pe" novalidate>
+  <div class="calc__in">
+    <div class="calc__f"><label for="pe-fixo">Custos fixos do mês (R$)</label><input id="pe-fixo" name="fixo" inputmode="decimal" placeholder="30.000,00" /><small>Aluguel, salários, pró-labore, contador, sistemas e demais contas fixas.</small></div>
+    <p class="calc__sec">Por unidade vendida</p>
+    <div class="calc__grp">
+      <div class="calc__f"><label for="pe-preco">Preço médio de venda (R$)</label><input id="pe-preco" name="preco" inputmode="decimal" placeholder="120,00" /></div>
+      <div class="calc__f"><label for="pe-cv">Custo variável (R$)</label><input id="pe-cv" name="cv" inputmode="decimal" placeholder="60,00" /><small>Custo da mercadoria ou do serviço.</small></div>
+    </div>
+    <div class="calc__f"><label for="pe-pct">Impostos e comissões sobre a venda (%)</label><input id="pe-pct" name="pct" inputmode="decimal" placeholder="13" /></div>
+    <div class="calc__f"><label for="pe-fat">Faturamento atual do mês (R$, opcional)</label><input id="pe-fat" name="fat" inputmode="decimal" placeholder="100.000,00" /><small>Usado para calcular a margem de segurança.</small></div>
+  </div>
+
+  <div class="calc__out" aria-live="polite">
+    <p class="calc__lbl">Faturamento para empatar</p>
+    <p class="calc__big" data-o="fat">R$ 0,00</p>
+    <div class="calc__rows">
+      <div class="calc__row"><span>Unidades por mês</span><b data-o="un">0</b></div>
+      <div class="calc__row"><span>Margem de contribuição por unidade</span><b data-o="mc">R$ 0,00</b></div>
+      <div class="calc__row"><span>Margem de contribuição (%)</span><b data-o="mcp">0%</b></div>
+      <div class="calc__row"><span>Margem de segurança</span><b data-o="ms">—</b></div>
+    </div>
+    <p class="calc__msg" data-o="msg">Preencha os custos e o preço para ver o resultado.</p>
+    <p class="calc__cta">Na Sebra, o DRE mostra o resultado real do mês a partir das notas e dos lançamentos, e cada produto tem o seu preço de equilíbrio. <a href="/solucoes/financeiro/">Ver o financeiro</a></p>
+  </div>
+</form>
+
+<script>
+  const num = (v: string) => { const s = v.trim(); const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return Number.isFinite(n) && n >= 0 ? n : 0; };
+  const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const pct = (n: number) => `${n.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+  document.querySelectorAll<HTMLFormElement>('[data-calc="pe"]').forEach((f) => {
+    const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+
+    // Antes de digitar, mostra o exemplo (placeholders). Depois que a pessoa começa, campo vazio vale zero.
+    const digitou = () => [...f.querySelectorAll<HTMLInputElement>("input:not([type=checkbox])")].some((i) => i.value.trim());
+    const g = (n: string) => num(digitou() ? el(n).value : el(n).placeholder);
+    const o = (k: string) => f.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    let usou = false;
+    const calc = () => {
+      const fixo = g("fixo"), preco = g("preco"), cv = g("cv"), p = g("pct"), fat = g("fat");
+      const mc = preco - cv - preco * p / 100;
+      const msg = o("msg");
+      if (preco <= 0 || mc <= 0) {
+        ["fat", "mc"].forEach((k) => (o(k).textContent = "—"));
+        o("un").textContent = "—"; o("mcp").textContent = "—"; o("ms").textContent = "—";
+        msg.className = "calc__msg is-bad";
+        msg.textContent = preco <= 0 ? "Informe o preço médio de venda." : "Cada venda está custando mais do que rende, então não existe ponto de equilíbrio. Revise o preço ou os custos variáveis.";
+        return;
+      }
+      const mcp = mc / preco;
+      const fatPe = fixo / mcp;
+      o("fat").textContent = brl(fatPe);
+      o("un").textContent = Math.ceil(fixo / mc).toLocaleString("pt-BR");
+      o("mc").textContent = brl(mc);
+      o("mcp").textContent = pct(mcp * 100);
+      if (fat > 0) {
+        const ms = (fat - fatPe) / fat * 100;
+        o("ms").textContent = pct(ms);
+        msg.className = ms >= 0 ? "calc__msg is-ok" : "calc__msg is-bad";
+        msg.textContent = ms >= 0 ? `Seu faturamento está ${pct(ms)} acima do ponto de equilíbrio.` : `Faltam ${brl(fatPe - fat)} por mês para cobrir os custos.`;
+      } else {
+        o("ms").textContent = "—";
+        msg.className = "calc__msg is-ok";
+        msg.textContent = `A partir de ${brl(fatPe)} por mês, cada venda começa a gerar lucro.`;
+      }
+      if (!usou && [...f.querySelectorAll<HTMLInputElement>("input")].some((i) => i.value)) { usou = true; window.gtag?.("event", "tool_use", { tool: "ponto_de_equilibrio" }); }
+    };
+    f.addEventListener("input", calc);
+    f.addEventListener("submit", (e) => e.preventDefault());
+    calc();
+  });
+  declare global { interface Window { gtag?: (...a: unknown[]) => void } }
+</script>

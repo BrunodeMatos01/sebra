@@ -1,0 +1,86 @@
+---
+// Calculadora de markup: formulário e cálculo, usado na página da ferramenta e na lista de ferramentas.
+import "../styles/calc.css";
+---
+<form class="calc" data-calc="markup" novalidate>
+  <div class="calc__in">
+    <label class="calc__toggle"><input type="checkbox" name="imp" /> Produto importado (custo em moeda estrangeira)</label>
+
+    <div class="calc__grp calc__grp--3" data-imp hidden>
+      <div class="calc__f"><label for="mk-moeda">Custo na moeda (US$)</label><input id="mk-moeda" name="moeda" inputmode="decimal" placeholder="6,80" /></div>
+      <div class="calc__f"><label for="mk-cot">Cotação (R$)</label><input id="mk-cot" name="cot" inputmode="decimal" placeholder="5,42" /></div>
+      <div class="calc__f"><label for="mk-impf">Importação e frete (%)</label><input id="mk-impf" name="impf" inputmode="decimal" placeholder="18" /></div>
+    </div>
+    <div class="calc__f" data-nac><label for="mk-custo">Custo do produto (R$)</label><input id="mk-custo" name="custo" inputmode="decimal" placeholder="50,00" /><small>O que você paga para ter o produto em estoque, com frete de compra.</small></div>
+
+    <p class="calc__sec">Percentuais sobre o preço de venda</p>
+    <div class="calc__grp">
+      <div class="calc__f"><label for="mk-imp">Impostos sobre a venda (%)</label><input id="mk-imp" name="tax" inputmode="decimal" placeholder="10" /></div>
+      <div class="calc__f"><label for="mk-desp">Despesas operacionais (%)</label><input id="mk-desp" name="desp" inputmode="decimal" placeholder="12" /></div>
+      <div class="calc__f"><label for="mk-com">Comissão (%)</label><input id="mk-com" name="com" inputmode="decimal" placeholder="3" /></div>
+      <div class="calc__f"><label for="mk-mar">Margem de lucro desejada (%)</label><input id="mk-mar" name="mar" inputmode="decimal" placeholder="15" /></div>
+    </div>
+  </div>
+
+  <div class="calc__out" aria-live="polite">
+    <p class="calc__lbl">Preço de venda sugerido</p>
+    <p class="calc__big" data-o="preco">R$ 0,00</p>
+    <div class="calc__rows">
+      <div class="calc__row"><span>Custo considerado</span><b data-o="custo">R$ 0,00</b></div>
+      <div class="calc__row"><span>Markup (multiplicador)</span><b data-o="mult">0,000</b></div>
+      <div class="calc__row"><span>Impostos na venda</span><b data-o="vtax">R$ 0,00</b></div>
+      <div class="calc__row"><span>Despesas e comissão</span><b data-o="vdesp">R$ 0,00</b></div>
+      <div class="calc__row"><span>Lucro por unidade</span><b data-o="lucro">R$ 0,00</b></div>
+      <div class="calc__row"><span>Preço mínimo (lucro zero)</span><b data-o="min">R$ 0,00</b></div>
+    </div>
+    <p class="calc__msg" data-o="msg">Preencha o custo e os percentuais para ver o preço.</p>
+    <p class="calc__cta">Na Sebra, esse cálculo fica salvo em cada produto, com a cotação da empresa e o percentual de importação já aplicados. <a href="/segmentos/importadoras/">Ver como funciona</a></p>
+  </div>
+</form>
+
+<script>
+  // Aceita "1.234,56", "1234,56" e "6.80" (ponto como decimal quando não há vírgula).
+  const num = (v: string) => { const s = v.trim(); const n = parseFloat(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return Number.isFinite(n) && n >= 0 ? n : 0; };
+  const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  document.querySelectorAll<HTMLFormElement>('[data-calc="markup"]').forEach((f) => {
+
+    // Antes de digitar, mostra o exemplo (placeholders). Depois que a pessoa começa, campo vazio vale zero.
+    const digitou = () => [...f.querySelectorAll<HTMLInputElement>("input:not([type=checkbox])")].some((i) => i.value.trim());
+    const g = (n: string) => { const i = f.elements.namedItem(n) as HTMLInputElement; return num(digitou() ? i.value : i.placeholder); };
+    const o = (k: string) => f.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const imp = f.elements.namedItem("imp") as HTMLInputElement;
+    let usou = false;
+    const calc = () => {
+      f.querySelector<HTMLElement>("[data-imp]")!.hidden = !imp.checked;
+      f.querySelector<HTMLElement>("[data-nac]")!.hidden = imp.checked;
+      const custo = imp.checked ? g("moeda") * g("cot") * (1 + g("impf") / 100) : g("custo");
+      const tax = g("tax"), desp = g("desp"), com = g("com"), mar = g("mar");
+      const soma = tax + desp + com + mar;
+      const msg = o("msg");
+      o("custo").textContent = brl(custo);
+      if (soma >= 100) {
+        ["preco", "vtax", "vdesp", "lucro", "min"].forEach((k) => (o(k).textContent = "—"));
+        o("mult").textContent = "—";
+        msg.className = "calc__msg is-bad"; msg.textContent = "A soma dos percentuais chegou a 100% ou mais, então não existe preço que cubra tudo. Reduza a margem ou as despesas.";
+        return;
+      }
+      const preco = custo / (1 - soma / 100);
+      const min = custo / (1 - (tax + desp + com) / 100);
+      o("preco").textContent = brl(preco);
+      o("mult").textContent = custo > 0 ? (preco / custo).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) : "0,000";
+      o("vtax").textContent = brl(preco * tax / 100);
+      o("vdesp").textContent = brl(preco * (desp + com) / 100);
+      o("lucro").textContent = brl(preco * mar / 100);
+      o("min").textContent = brl(min);
+      msg.className = "calc__msg is-ok";
+      msg.textContent = custo > 0 ? `Vendendo a ${brl(preco)}, sobram ${mar.toLocaleString("pt-BR")}% de lucro depois de impostos, despesas e comissão.` : "Preencha o custo para ver o preço.";
+      if (!usou && f.querySelector("input:not([type=checkbox])") && [...f.querySelectorAll<HTMLInputElement>("input:not([type=checkbox])")].some((i) => i.value)) {
+        usou = true; window.gtag?.("event", "tool_use", { tool: "calculadora_markup" });
+      }
+    };
+    f.addEventListener("input", calc);
+    f.addEventListener("submit", (e) => e.preventDefault());
+    calc();
+  });
+  declare global { interface Window { gtag?: (...a: unknown[]) => void } }
+</script>

@@ -70,6 +70,9 @@ const outros = segmentos.filter((o) => o.slug !== s.slug);
           {s.modulos.map((m) => <a href={m.href}>{m.nome}<Icon name="arrow" size={15} /></a>)}
         </div>
       </div>
+      {s.slug === "importadoras" && (
+        <p class="reveal" style="text-align:center;margin-top:20px"><a class="link-arrow" href="/ferramentas/calculadora-de-markup/">Calcule grátis o preço de um produto importado <Icon name="arrow" size={16} /></a></p>
+      )}
     </div>
   </section>
 

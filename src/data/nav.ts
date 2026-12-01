@@ -34,7 +34,7 @@ export const nav: NavItem[] = [
     ],
   },
   {
-    label: "ERP completo",
+    label: "ERP",
     wide: true,
     children: solucoes.filter((s) => foco.includes(s.slug)).map((s) => ({ label: s.nav, href: `/solucoes/${s.slug}/`, desc: s.menuDesc, icon: s.icon })),
     footer: { label: "Ver todos os módulos na página inicial", href: "/#modulos" },
@@ -47,6 +47,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: "Planos", href: "/planos/" },
+  { label: "Calculadoras", href: "/ferramentas/" },
   {
     label: "Empresa",
     children: [
@@ -54,6 +55,7 @@ export const nav: NavItem[] = [
       { label: "Segurança", href: "/seguranca/", desc: "Como protegemos seus dados", icon: "lock" },
       { label: "Integrações", href: "/integracoes/", desc: "SEFAZ, bancos, PNCP e mais", icon: "link" },
       { label: "Guias e conteúdos", href: "/guias/", desc: "Licitação, fiscal e financeiro sem juridiquês", icon: "file" },
+      { label: "Calculadoras grátis", href: "/ferramentas/", desc: "Markup, preço de importado e ponto de equilíbrio", icon: "calc" },
       { label: "Fale com a gente", href: "/#contato", desc: "Atendimento pelo WhatsApp", icon: "chat" },
     ],
   },

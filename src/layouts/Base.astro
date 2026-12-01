@@ -308,13 +308,47 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         if (e.target === modal || (e.target as HTMLElement).closest("[data-close]")) modal.close();
       });
 
+      // Origem da visita (primeira página desta sessão). Serve para saber, no
+      // WhatsApp, quais clientes vieram do Google. Nada sai do navegador sozinho:
+      // só vai junto na mensagem que a própria pessoa decide enviar.
+      type Origem = { canal: string; frase: string; entrada: string };
+      const lerOrigem = (): Origem | null => { try { return JSON.parse(sessionStorage.getItem("sebra_origem") || "null"); } catch { return null; } };
+      if (!lerOrigem()) {
+        const q = new URLSearchParams(location.search);
+        const ref = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch { return ""; } })();
+        const utm = (q.get("utm_source") || "").toLowerCase().slice(0, 40);
+        const pago = q.has("gclid") || q.has("fbclid") && q.get("utm_medium") === "cpc" || /cpc|paid|ads/.test(q.get("utm_medium") || "");
+        let canal = "Direto", frase = "";
+        if (pago) { canal = "Anúncio" + (utm ? ` (${utm})` : ""); frase = "Vi o anúncio de vocês."; }
+        else if (utm) { canal = utm; frase = ""; }
+        else if (/(^|\.)google\./.test(ref)) { canal = "Google (busca)"; frase = "Encontrei vocês pelo Google."; }
+        else if (/(^|\.)bing\.com$|duckduckgo|yahoo|ecosia/.test(ref)) { canal = "Busca (" + ref.replace(/^www\./, "") + ")"; frase = "Encontrei vocês numa pesquisa."; }
+        else if (/instagram|facebook|fb\.com|lnkd|linkedin/.test(ref)) { canal = "Rede social (" + ref.replace(/^(www|l|lm|m)\./, "") + ")"; frase = "Vi vocês nas redes sociais."; }
+        else if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(ref)) { canal = "Assistente de IA (" + ref + ")"; frase = "Encontrei vocês por indicação de uma IA."; }
+        else if (ref && !ref.endsWith(location.hostname)) { canal = "Site " + ref.replace(/^www\./, ""); frase = ""; }
+        try { sessionStorage.setItem("sebra_origem", JSON.stringify({ canal, frase, entrada: location.pathname })); } catch { /* navegação privada */ }
+      }
+
       // Eventos de clique para o Google Analytics (WhatsApp / Instagram)
       document.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href*='wa.me'], a[href*='instagram.com']");
         if (!a) return;
         const ev = a.href.includes("wa.me") ? "whatsapp_click" : "instagram_click";
-        window.gtag?.("event", ev, { link_text: a.textContent?.trim().slice(0, 60), page: location.pathname });
-        if (ev === "whatsapp_click") window.fbq?.("track", "Contact");
+        const o = lerOrigem();
+        window.gtag?.("event", ev, { link_text: a.textContent?.trim().slice(0, 60), page: location.pathname, lead_source: o?.canal, landing_page: o?.entrada });
+        if (ev === "whatsapp_click") {
+          window.fbq?.("track", "Contact");
+          // Acrescenta como nos encontrou ao fim da mensagem pronta (uma vez só).
+          if (o?.frase && !a.dataset.origemOk) {
+            try {
+              const u = new URL(a.href);
+              const t = u.searchParams.get("text") || "Olá!";
+              // encodeURIComponent (espaço vira %20, não +) para o WhatsApp mostrar o texto certinho
+              if (!t.includes(o.frase)) a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(`${t} ${o.frase}`)}`;
+              a.dataset.origemOk = "1";
+            } catch { /* link sem texto */ }
+          }
+        }
       });
 
       declare global { interface Window { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void } }

@@ -1,0 +1,74 @@
+---
+import HeroFx from "../../components/HeroFx.astro";
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { waLink } from "../../data/site";
+import "../../styles/internal.css";
+import "../../styles/calc.css";
+import CalcMarkup from "../../components/CalcMarkup.astro";
+
+const faq = [
+  { q: "Qual a diferença entre markup e margem de lucro?", a: "O markup é o número que multiplica o custo para chegar ao preço, enquanto a margem é quanto do preço de venda sobra como lucro. Um markup de 1,67 pode significar uma margem de apenas 15%, porque impostos, despesas e comissão também saem do preço." },
+  { q: "Por que não basta somar uma porcentagem ao custo?", a: "Porque impostos, comissão e despesas são cobrados sobre o preço de venda, e não sobre o custo. Somar 40% ao custo parece cobrir tudo, mas na prática deixa um lucro bem menor do que o esperado, como mostra o exemplo desta página." },
+  { q: "Como calcular o preço de um produto importado?", a: "Converta o custo do fornecedor para reais pela cotação do dia, acrescente o percentual de importação e frete e só então aplique o markup com impostos, despesas, comissão e margem. Ligue a opção de produto importado na calculadora para fazer isso de uma vez." },
+  { q: "O resultado já considera o regime tributário da minha empresa?", a: "A calculadora usa o percentual de impostos que você informar, então ele deve refletir o seu regime, seja Simples Nacional, Lucro Presumido ou Lucro Real. Confirme a alíquota com o seu contador, principalmente em operações com substituição tributária." },
+];
+const waText = "Olá! Usei a calculadora de markup do site e quero ver como a Sebra calcula o preço de cada produto.";
+---
+<Base
+  title="Calculadora de markup e preço de venda (grátis) | Sebra"
+  description="Calcule o preço de venda com markup, impostos, despesas, comissão e margem de lucro, com opção para produto importado em dólar com importação e frete. Grátis e sem cadastro."
+  crumbs={[{ name: "Ferramentas", href: "/ferramentas/" }, { name: "Calculadora de markup", href: "/ferramentas/calculadora-de-markup/" }]}
+  faq={faq}
+  waText={waText}
+  extraLd={[{ "@type": "WebApplication", name: "Calculadora de markup e preço de venda", url: "https://sebraoficial.com/ferramentas/calculadora-de-markup/", applicationCategory: "BusinessApplication", operatingSystem: "Web", isAccessibleForFree: true, inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" } }]}
+>
+  <section class="ip-hero showcase fx-host">
+    <HeroFx />
+    <div class="container">
+      <div class="s-head s-head--center" style="margin-inline:auto">
+        <p class="ip-crumbs ip-crumbs--dark" style="text-align:center"><a href="/">Início</a> · <a href="/ferramentas/">Ferramentas</a> · Markup</p>
+        <h1>Calculadora de markup e preço de venda</h1>
+        <p class="ip-hero__lead" style="margin-inline:auto">Informe o custo, os impostos e a margem que você quer, e veja o preço certo, inclusive para produto importado em dólar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <CalcMarkup />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container calc-doc">
+      <h2>Como o preço é calculado</h2>
+      <p>A calculadora usa o markup divisor, o método mais seguro para formar preço, porque considera que impostos, despesas, comissão e lucro saem do preço de venda e não do custo.</p>
+      <p class="formula">Preço = Custo ÷ (1 − (impostos% + despesas% + comissão% + margem%) ÷ 100)</p>
+      <p>No produto importado, o custo é calculado antes, convertendo o valor do fornecedor pela cotação e somando a importação e o frete.</p>
+      <p class="formula">Custo = Valor na moeda × Cotação × (1 + importação e frete% ÷ 100)</p>
+
+      <h2>Por que somar uma porcentagem ao custo dá errado</h2>
+      <p>Um produto que custa R$ 50,00, com 10% de impostos, 12% de despesas, 3% de comissão e 15% de margem desejada, soma 40% em percentuais. Quem soma 40% ao custo vende a R$ 70,00, mas o lucro real fica bem abaixo do esperado.</p>
+      <table>
+        <thead><tr><th>Item</th><th>Custo + 40%</th><th>Markup divisor</th></tr></thead>
+        <tbody>
+          <tr><td>Preço de venda</td><td>R$ 70,00</td><td>R$ 83,33</td></tr>
+          <tr><td>Impostos (10%)</td><td>R$ 7,00</td><td>R$ 8,33</td></tr>
+          <tr><td>Despesas e comissão (15%)</td><td>R$ 10,50</td><td>R$ 12,50</td></tr>
+          <tr><td>Custo do produto</td><td>R$ 50,00</td><td>R$ 50,00</td></tr>
+          <tr><td><strong>Lucro</strong></td><td><strong>R$ 2,50 (3,6%)</strong></td><td><strong>R$ 12,50 (15%)</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Exemplo com produto importado</h2>
+      <p>Um item comprado por US$ 6,80, com o dólar a R$ 5,42 e 18% de importação e frete, chega ao estoque custando R$ 43,49. Com 14,5% de impostos, 8% de despesas e 20% de margem, o preço sugerido é R$ 75,63, e cada venda deixa R$ 15,13 de lucro.</p>
+      <p class="nota">A calculadora é uma referência para formação de preço e não substitui a orientação do seu contador sobre alíquotas, substituição tributária e regime da empresa.</p>
+
+      <h2>Perguntas frequentes</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+
+      <p style="margin-top:32px"><a class="btn btn--wa" href={waLink(waText)} target="_blank" rel="noopener">Ver a precificação da Sebra no WhatsApp</a></p>
+    </div>
+  </section>
+</Base>

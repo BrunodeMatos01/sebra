@@ -71,6 +71,8 @@ O caminho correto é partir da margem desejada e calcular o preço por divisão:
 
 **Preço = (custo direto + frete) ÷ (1 − impostos% − despesas% − margem%)**
 
+Para testar os números do seu produto, use a [calculadora de markup e preço de venda](/ferramentas/calculadora-de-markup/), que já mostra o lucro real depois de impostos, despesas e comissão.
+
 ## BDI para obras e serviços de engenharia
 
 Em obras e serviços de engenharia, o preço é formado pelo custo direto mais o BDI. O TCU, no Acórdão 2.622/2013 do Plenário, adotou a fórmula:

@@ -165,7 +165,7 @@ const etapas = [
                 {s.groups.map((g) => <li><Icon name={g.icon} size={14} />{g.title}</li>)}
               </ul>
               <div class="ex__foot">
-                <a class="btn btn--primary" href={`/solucoes/${s.slug}/`}>Ver as {nFuncoes(s)} funções <Icon name="arrow" size={18} /></a>
+                <a class="btn btn--primary" href={`/solucoes/${s.slug}/`}>Ver todas as funções <Icon name="arrow" size={18} /></a>
               </div>
             </div>
             <div class="ex__visual"><Stage face="right" tilt={7} class="light"><Mock m={s.mock} /></Stage></div>
@@ -322,6 +322,20 @@ const etapas = [
       </div>
     </section>
   )}
+
+  <!-- 7c. CALCULADORAS GRÁTIS -->
+  <section class="tools-band">
+    <div class="container tools-band__in reveal">
+      <div>
+        <h2>Calculadoras grátis</h2>
+        <p>Preço de venda com markup, produto importado em dólar e ponto de equilíbrio, sem cadastro.</p>
+      </div>
+      <div class="tools-band__links">
+        <a class="btn btn--primary" href="/ferramentas/calculadora-de-markup/"><Icon name="calc" size={17} /> Calcular preço de venda</a>
+        <a class="btn btn--ghost" href="/ferramentas/ponto-de-equilibrio/"><Icon name="chart" size={17} /> Ponto de equilíbrio</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 8. FAQ -->
   <section class="section section--soft">
@@ -512,6 +526,13 @@ const etapas = [
   .gov__split { margin-top: 40px; }
   @media (max-width: 980px) { .gov__steps { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 480px) { .gov__steps { grid-template-columns: repeat(2, 1fr); } }
+
+  /* CALCULADORAS */
+  .tools-band { padding-block: clamp(28px, 4vw, 44px); background: #fff; border-top: 1px solid var(--line-soft); }
+  .tools-band__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: clamp(18px, 3vw, 26px) clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(135deg, #f6f9ff, #eef4ff); }
+  .tools-band h2 { font-size: clamp(20px, 2.1vw, 24px); }
+  .tools-band p { margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+  .tools-band__links { display: flex; flex-wrap: wrap; gap: 10px; }
 
   /* CONFIANÇA */
   .trust { margin-top: 36px; }

@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
     </nav>
     <nav class="ft__col" aria-label="ERP completo">
       <h2>ERP completo</h2>
-      {col("ERP completo").map((c) => <a href={c.href}>{c.label}</a>)}
+      {col("ERP").map((c) => <a href={c.href}>{c.label}</a>)}
     </nav>
     <nav class="ft__col" aria-label="Empresa">
       <h2>Sebra</h2>
@@ -46,6 +46,7 @@ const year = new Date().getFullYear();
       <a href="/empresa/">Quem somos</a>
       <a href="/integracoes/">Integrações</a>
       <a href="/guias/">Guias e conteúdos</a>
+      <a href="/ferramentas/">Calculadoras grátis</a>
       {col("Segmentos").slice(1, 4).map((c) => <a href={c.href}>{c.label}</a>)}
       <a href={site.appUrl}>Entrar no sistema</a>
     </nav>

@@ -1,0 +1,56 @@
+---
+import HeroFx from "../../components/HeroFx.astro";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import CalcMarkup from "../../components/CalcMarkup.astro";
+import CalcPontoEquilibrio from "../../components/CalcPontoEquilibrio.astro";
+import "../../styles/internal.css";
+---
+<Base
+  title="Calculadoras grátis: markup, preço de venda e ponto de equilíbrio | Sebra"
+  description="Calculadoras gratuitas e sem cadastro para formar preço com markup, calcular produto importado em dólar e descobrir o ponto de equilíbrio da sua empresa."
+  crumbs={[{ name: "Calculadoras", href: "/ferramentas/" }]}
+>
+  <section class="ip-hero showcase fx-host">
+    <HeroFx />
+    <div class="container">
+      <div class="s-head s-head--center" style="margin-inline:auto">
+        <p class="ip-crumbs ip-crumbs--dark" style="text-align:center"><a href="/">Início</a> · Calculadoras</p>
+        <h1>Calculadoras grátis para a sua empresa</h1>
+        <p class="ip-hero__lead" style="margin-inline:auto">Preencha os campos e o resultado aparece na hora, sem cadastro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="markup">
+    <div class="container">
+      <div class="tool-head">
+        <div>
+          <h2>Calculadora de markup e preço de venda</h2>
+          <p>Preço certo com impostos, despesas, comissão e margem, inclusive para produto importado em dólar.</p>
+        </div>
+        <a class="btn btn--ghost" href="/ferramentas/calculadora-de-markup/">Entender como funciona <Icon name="arrow" size={16} /></a>
+      </div>
+      <CalcMarkup />
+    </div>
+  </section>
+
+  <section class="section section--soft" id="ponto-de-equilibrio">
+    <div class="container">
+      <div class="tool-head">
+        <div>
+          <h2>Calculadora de ponto de equilíbrio</h2>
+          <p>Quanto vender por mês para pagar os custos, com margem de contribuição e de segurança.</p>
+        </div>
+        <a class="btn btn--ghost" href="/ferramentas/ponto-de-equilibrio/">Entender como funciona <Icon name="arrow" size={16} /></a>
+      </div>
+      <CalcPontoEquilibrio />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tool-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tool-head h2 { font-size: clamp(22px, 2.4vw, 28px); }
+  .tool-head p { margin-top: 6px; color: var(--ink-soft); font-size: 15.5px; max-width: 620px; }
+</style>

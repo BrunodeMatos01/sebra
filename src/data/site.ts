@@ -46,7 +46,7 @@ export const site = {
   // para o WhatsApp. Ligue `emailBackup` se quiser receber TAMBÉM uma cópia
   // de cada contato no e-mail (recomendado: nenhum lead se perde se a pessoa
   // fechar o WhatsApp antes de enviar).
-  emailBackup: false,
+  emailBackup: true,
   emailjs: {
     publicKey: "5Ab4I5uTYBE3nBaqW",
     serviceId: "service_20obt8c",
